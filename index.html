@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para a Dani 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep: #0a0415;
+      --purple: #2d1066;
+      --violet: #6b3fa0;
+      --lavender: #b57bee;
+      --pink: #e8a0d0;
+      --gold: #f0c060;
+      --white: #f5eeff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--lavender);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, background 0.3s;
+      box-shadow: 0 0 12px var(--lavender), 0 0 24px var(--violet);
+    }
+    .cursor-trail {
+      position: fixed;
+      width: 6px; height: 6px;
+      background: var(--pink);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      opacity: 0.5;
+      transition: all 0.3s ease;
+    }
+
+    /* Stars canvas */
+    #stars-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+      position: fixed;
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: shoot linear forwards;
+      opacity: 0;
+    }
+    @keyframes shoot {
+      0% { opacity: 1; transform: translateY(0) rotate(35deg); }
+      100% { opacity: 0; transform: translateY(600px) rotate(35deg); }
+    }
+
+    /* Floating sparkles */
+    .sparkle {
+      position: fixed;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 2;
+      animation: floatSparkle linear forwards;
+      opacity: 0;
+    }
+    @keyframes floatSparkle {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(0.3); }
+    }
+
+    /* Main wrapper */
+    .page { position: relative; z-index: 10; }
+
+    /* ===== SECTION 1: HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(107,63,160,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--white);
+      text-shadow: 0 0 40px rgba(181,123,238,0.8), 0 0 80px rgba(107,63,160,0.5);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .hero-title span {
+      color: var(--lavender);
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-style: italic;
+      color: var(--pink);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      color: var(--lavender);
+      opacity: 0;
+      animation: fadeUp 1s ease 2s forwards, bounce 2s ease 3s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CAT GALLERY ===== */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 20px rgba(240,192,96,0.4);
+    }
+    .section-line {
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--lavender), transparent);
+      margin: 0.8rem auto 3rem;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cat-card {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(181,123,238,0.2);
+      background: rgba(45,16,102,0.3);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .cat-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s ease;
+    }
+    .cat-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(107,63,160,0.5), 0 0 30px rgba(181,123,238,0.3);
+    }
+    .cat-card img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .cat-card:hover img { transform: scale(1.08); }
+    .cat-caption {
+      padding: 0.8rem 1rem;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--pink);
+      text-align: center;
+    }
+
+    /* ===== MESSAGE SECTION ===== */
+    .message-section {
+      padding: 6rem 2rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .message-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(107,63,160,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .message-box {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .message-box p {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      line-height: 2;
+      color: var(--white);
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .message-box p.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .message-box p em {
+      color: var(--lavender);
+      font-style: italic;
+    }
+    .message-box p strong {
+      color: var(--gold);
+    }
+
+    /* ===== PROMISE SECTION ===== */
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .promise-card {
+      background: rgba(45,16,102,0.25);
+      border: 1px solid rgba(181,123,238,0.2);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s, box-shadow 0.4s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .promise-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s;
+    }
+    .promise-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(107,63,160,0.4);
+    }
+    .promise-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .promise-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+    .promise-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    /* ===== FINAL SECTION ===== */
+    .final {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .final-glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(181,123,238,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    .final-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      color: var(--white);
+      text-shadow: 0 0 30px rgba(181,123,238,0.6);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .final-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: var(--lavender);
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    .heart-beat {
+      font-size: 4rem;
+      position: relative;
+      z-index: 1;
+      margin-top: 2rem;
+      animation: heartbeat 1.2s ease-in-out infinite;
+      opacity: 0;
+      animation: heartbeat 1.2s ease-in-out 1s infinite, fadeUp 1s ease 0.8s forwards;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      70% { transform: scale(1); }
+    }
+
+    /* Stars divider */
+    .divider {
+      text-align: center;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 1rem;
+      margin: 2rem 0;
+      opacity: 0.5;
+    }
+
+    /* Floating cats */
+    .float-cat {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 3;
+      animation: floatCat linear forwards;
+      opacity: 0;
+    }
+    @keyframes floatCat {
+      0% { opacity: 0.8; transform: translateY(0) rotate(-10deg); }
+      50% { opacity: 1; transform: translateY(-40px) rotate(10deg); }
+      100% { opacity: 0; transform: translateY(-80px) rotate(-5deg); }
+    }
+
+    /* Poem */
+    .poem-box {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .poem-lines {
+      margin: 2rem 0;
+    }
+    .poem-line {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      line-height: 1.9;
+      color: var(--white);
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .poem-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .promises { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<canvas id="stars-canvas"></canvas>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <p class="hero-eyebrow">✦ uma mensagem do coração ✦</p>
+    <h1 class="hero-title">Para a<span>Dani</span></h1>
+    <p class="hero-subtitle">Você nunca vai estar sozinha. Nunca.</p>
+    <p class="scroll-hint">✦ role para baixo ✦</p>
+  </section>
+
+  <!-- CAT GALLERY -->
+  <div class="section">
+    <h2 class="section-title">Gatinhos só pra você 🐾</h2>
+    <div class="section-line"></div>
+    <div class="cat-grid" id="catGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- MESSAGE -->
+  <section class="message-section">
+    <div class="message-bg"></div>
+    <div class="message-box" id="messageBox">
+      <h2 class="section-title">Do fundo da minha alma</h2>
+      <div class="section-line"></div>
+
+      <p>Dani, eu sei que esses meses não tem sido fácil pra você e nem nesses dias provavelmente. Sei que provavelmente, você toma remédios ou tem pesadelos e mesmo assim em dias de cansaço, você tenta se levantar e superar o cansaço. <em>Mas eu preciso que você saiba uma coisa:</em></p>
+
+      <p><strong>Eu, um bobão mas eu estou aqui.</strong> Não às vezes. Não quando é fácil. Eu estarei aqui <em>sempre</em>  nas noites difíceis, nos momentos de silêncio, quando você precisar de ajuda pra algo, eu vou correr instataneamente.</p>
+
+      <p>Você é uma pessoa incrível merece ser amada com tudo. Eu não sou perfeito, as vezes sou muito bobão e leigo e as vezes posso te chatear <em>mas eu vou te dar tudo que eu puder ser. Presença, cuidado e constância.  </em> Hoje, amanhã, e em tudo que vier depois.</p>
+
+      <p>E sabe o que é mais bonito? <strong>Mesmo quando eu não estiver mais aqui neste mundo</strong>, uma parte de mim vai continuar do seu lado. Ele se transformará em vento quando você precisar de um abraço, em luz quando estiver no escuro, em paz quando o barulho dentro de você for grande demais.</p>
+
+      <p><em>Meu espírito vai estar com você. Sempre. Isso é uma promessa que nem o tempo pode apagar.</em></p>
+
+      <p>Você é <strong>extraordinária</strong>, Dani mesmo quando não consegue enxergar isso. E eu vou ficar aqui, repetindo isso pra você, pelo tempo que for preciso. 💜</p>
+    </div>
+  </section>
+
+  <!-- PROMISES -->
+  <div class="section">
+    <h2 class="section-title">Minhas promessas pra você</h2>
+    <div class="section-line"></div>
+    <div class="promises" id="promises">
+      <div class="promise-card">
+        <span class="promise-icon">🌙</span>
+        <div class="promise-title">Nas noites difíceis</div>
+        <p class="promise-text">Quando o mundo apagar as luzes, eu serei a estrelinha teimosa que insiste em brilhar só pra você.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🤍</span>
+        <div class="promise-title">No silêncio</div>
+        <p class="promise-text">Você não precisa de palavras pra mim. Só de existir já é suficiente. Eu entendo o seu silêncio e os vácuos.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🌿</span>
+        <div class="promise-title">No cansaço</div>
+        <p class="promise-text">Quando não tiver mais força pra caminhar, eu seguro sua mão. Você não precisa ser forte o tempo todo, pode se apoiar em mim.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">✨</span>
+        <div class="promise-title">Além do tempo</div>
+        <p class="promise-text">Nem mesmo o fim das coisas pode apagar o amor que existe. Ele continua de formas que ainda não conhecemos.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🐱</span>
+        <div class="promise-title">Nas alegrias pequenas</div>
+        <p class="promise-text">Gatinhos, cafés, músicas bobas e o seu aniversário vou estar lá pra comemorar cada coisinha que traz sorriso pra você.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">💜</span>
+        <div class="promise-title">Pra sempre</div>
+        <p class="promise-text">Essa não é uma promessa de um dia ou de um humor. Quando tudo parecer ir embora, eu fico.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- FINAL POEM -->
+  <section class="final" id="finalSection">
+    <div class="final-glow"></div>
+    <div class="poem-box">
+      <h2 class="section-title" style="margin-bottom:0.5rem;">Um poema pra você</h2>
+      <div class="section-line"></div>
+      <div class="poem-lines">
+        <p class="poem-line">Tem gente que some sem avisar.</p>
+        <p class="poem-line">Que estava e um dia deixou de estar.</p>
+        <p class="poem-line">Isso dói de um jeito que não tem nome,</p>
+        <p class="poem-line">um vazio que a gente não esperava ter.</p>
+        <br/>
+        <p class="poem-line">Mas sabe o que eu aprendi sobre você, Dani?</p>
+        <p class="poem-line">Que você atravessou isso de pé.</p>
+        <p class="poem-line">Talvez cambaleando, talvez em silêncio,</p>
+        <p class="poem-line">mas você atravessou.</p>
+        <br/>
+        <p class="poem-line">Quem ficou, ficou de verdade.</p>
+        <p class="poem-line">E isso vale mais do que multidão.</p>
+        <p class="poem-line">Uma presença real</p>
+        <p class="poem-line">pesa mais do que cem nomes bonitos.</p>
+        <br/>
+        <p class="poem-line">Você não perdeu pessoas.</p>
+        <p class="poem-line">Você ganhou clareza.</p>
+        <p class="poem-line">E a clareza, às vezes,</p>
+        <p class="poem-line">é o presente mais difícil de receber.</p>
+        <br/>
+        <p class="poem-line">Eu fico.</p>
+      </div>
+      <div class="heart-beat">💜</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',(e)=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  spawnSparkle(mx,my);
+});
+setInterval(()=>{
+  tx+=(mx-tx)*0.15; ty+=(my-ty)*0.15;
+  trail.style.left=tx+'px'; trail.style.top=ty+'px';
+},16);
+
+// ===== SPARKLES ON MOUSE =====
+const sparkleEmojis = ['✦','✧','⋆','˚','·','★','🌸','💜','✨'];
+let lastSparkle=0;
+function spawnSparkle(x,y){
+  const now=Date.now();
+  if(now-lastSparkle<120) return;
+  lastSparkle=now;
+  const el=document.createElement('div');
+  el.className='sparkle';
+  el.textContent=sparkleEmojis[Math.floor(Math.random()*sparkleEmojis.length)];
+  el.style.left=(x+Math.random()*30-15)+'px';
+  el.style.top=(y+Math.random()*30-15)+'px';
+  el.style.fontSize=(Math.random()*14+10)+'px';
+  el.style.animationDuration=(Math.random()*1+0.8)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2000);
+}
+
+// ===== STARS CANVAS =====
+const canvas=document.getElementById('stars-canvas');
+const ctx=canvas.getContext('2d');
+let stars=[];
+function resizeCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function initStars(){
+  stars=[];
+  for(let i=0;i<200;i++){
+    stars.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      r:Math.random()*1.5+0.2,
+      alpha:Math.random(),
+      speed:Math.random()*0.005+0.002,
+      dir:Math.random()>0.5?1:-1
+    });
+  }
+}
+initStars();
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.alpha+=s.speed*s.dir;
+    if(s.alpha>1||s.alpha<0) s.dir*=-1;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(181,123,238,${s.alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ===== SHOOTING STARS =====
+function shootingStar(){
+  const el=document.createElement('div');
+  el.className='shooting-star';
+  el.style.left=Math.random()*window.innerWidth+'px';
+  el.style.top=Math.random()*window.innerHeight*0.5+'px';
+  el.style.animationDuration=(Math.random()*1.5+1)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+setInterval(shootingStar,2500);
+
+// ===== FLOATING CATS ON CLICK =====
+const catEmojis=['🐱','🐾','😸','😻','🐈','😽','🐱','✨'];
+document.addEventListener('click',(e)=>{
+  for(let i=0;i<4;i++){
+    const el=document.createElement('div');
+    el.className='float-cat';
+    el.textContent=catEmojis[Math.floor(Math.random()*catEmojis.length)];
+    el.style.left=(e.clientX+Math.random()*60-30)+'px';
+    el.style.top=(e.clientY)+'px';
+    el.style.animationDuration=(Math.random()*1+1.2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2500);
+  }
+});
+
+// ===== CAT GALLERY =====
+const cats = [
+  { url: 'https://i.pinimg.com/736x/f5/dd/c6/f5ddc690ab0783246299f9045bb2dec4.jpg', caption: 'só de existir você já ilumina 🌸' },
+  { url: 'https://i.pinimg.com/736x/06/23/b0/0623b0dcdf4c1745399887fe60214c0b.jpg', caption: 'pequenina e linda, igual você 💜' },
+  { url: 'https://i.pinimg.com/736x/1a/56/7b/1a567b2b969155d4907a1dc8139eac69.jpg', caption: 'laranjinha aquecendo seu coração 🧡' },
+  { url: 'https://i.pinimg.com/1200x/6e/03/e2/6e03e2f6d6d3ba67eac9f34baff773e5.jpg', caption: 'até o gatinho sorri por você 😸' },
+  { url: 'https://i.pinimg.com/1200x/4c/2c/ac/4c2cacd56bc4b5d267a887790a55c2af.jpg', caption: 'pureza e carinho só pra você 🤍' },
+  { url: 'https://i.pinimg.com/736x/bb/87/11/bb871188b8e795fbdbf8a3322af48a27.jpg', caption: 'fofinho pra te abraçar ✨' },
+  { url: 'https://i.pinimg.com/1200x/94/15/6f/94156f6941d754a80a6519e9fe4418bf.jpg', caption: 'descansando, como você merece 🌙' },
+  { url: 'https://i.pinimg.com/736x/8d/c7/1b/8dc71b25af4333a982627a8da2b753d1.jpg', caption: 'energia boa só pra você 💜' },
+];
+
+const grid = document.getElementById('catGrid');
+cats.forEach((cat,i)=>{
+  const card=document.createElement('div');
+  card.className='cat-card';
+  card.style.transitionDelay=(i*0.1)+'s';
+  card.innerHTML=`<img src="${cat.url}" alt="gatinho fofo" loading="lazy" /><div class="cat-caption">${cat.caption}</div>`;
+  grid.appendChild(card);
+});
+
+// ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.cat-card, .promise-card, #messageBox p, .poem-line').forEach(el=>{
+  observer.observe(el);
+});
+
+// ===== FINAL SECTION TRIGGER =====
+const finalObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.final-text,.final-sub,.heart-beat').forEach(el=>{
+        el.style.animationPlayState='running';
+      });
+    }
+  });
+},{threshold:0.3});
+const finalSection = document.getElementById('finalSection');
+if(finalSection) finalObs.observe(finalSection);
+</script>
+</body>
+</html>
